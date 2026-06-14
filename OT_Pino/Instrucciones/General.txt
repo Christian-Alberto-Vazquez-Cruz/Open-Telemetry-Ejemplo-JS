@@ -1,0 +1,25 @@
+1.- Instalar dependencias
+npm install @opentelemetry/sdk-node @opentelemetry/api @opentelemetry/auto-instrumentations-node @opentelemetry/sdk-metrics @opentelemetry/sdk-trace-node @opentelemetry/instrumentation-pino @pino-opentelemetry-transport @opentelemetry/exporter-trace-otlp-proto @opentelemetry/exporter-metrics-otlp-proto @opentelemetry/exporter-logs-otlp-proto
+
+2.- Ejecutar
+node --experimental-loader=@opentelemetry/instrumentation/hook.mjs --import ./instrumentation.mjs app.js
+node --import ./instrumentation.mjs app.js
+
+3.- Levantar docker mapeando puertos
+docker run -p 4317:4317 -p 4318:4318 -p 55679:55679 otel/opentelemetry-collector-contrib:latest
+
+4.- docker compose up -d
+
+Prometheus
+http://localhost:9090/
+
+Grafana
+http://localhost:3000/
+
+Jaeger
+http://localhost:16686/
+
+Loki (en grafana)
+{service_name="unknown_service:node"}	
+
+https://canva.link/f89qg3uo3zx4gr4
